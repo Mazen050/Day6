@@ -1,0 +1,35 @@
+<app-nav></app-nav>
+<h1>Users</h1>
+<div class="cont">
+  <input placeholder="email" class="input">
+  <button class="b">Search</button>
+</div>
+<div class="view">
+@for (user of users; track $index) {
+  <div class="container">
+    <div class="img-holder">
+      <img class="img" [src]="user.image">
+    </div>
+    @if (user.role == 'moderator') {
+      <div class="role"  [style]='{"background-color":"#fcd962"}'>
+        <p>{{user.role}}</p>
+      </div>
+    }@else if (user.role == 'user') {
+      <div class="role"  [style]='{"background-color":"#94c281"}'>
+        <p>{{user.role}}</p>
+      </div>
+    }@else {
+      <div class="role">
+        <p>{{user.role}}</p>
+      </div>
+    }
+    
+    <div class="info">
+      <p>{{user.username}}</p>
+      <p>{{user.email}}</p>
+      <p>{{user.phone}}</p>
+      <p>{{user.birthDate}}</p>
+    </div>
+  </div>
+}
+</div>
